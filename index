@@ -1,0 +1,287 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Love Journey — Template</title>
+  <meta name="description" content="One-page interaktif romantis (template). Ganti foto, teks, deploy ke GitHub Pages/Netlify." />  <!-- Google Fonts -->  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">  <style>
+    :root{
+      --accent: #ff5777;
+      --bg: #fff6fb;
+      --muted: #6b6b6b;
+      --card: #ffffff;
+      --glass: rgba(255,255,255,0.6);
+      --maxw: 980px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,var(--bg),#fff);color:#222;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+      display:flex;justify-content:center;padding:24px;
+    }
+    .wrap{width:100%;max-width:var(--maxw)}
+
+    /* HERO */
+    .hero{min-height:60vh;display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center}
+    .hero-card{background:var(--card);border-radius:18px;padding:28px;box-shadow:0 8px 30px rgba(20,20,20,0.06)}
+    .typing{font-family:'Playfair Display',serif;font-size:28px;line-height:1.2;color:#222}
+    .cta{margin-top:18px}
+    .btn{background:var(--accent);color:white;padding:12px 18px;border-radius:12px;border:0;font-weight:600;cursor:pointer}
+
+    .small-info{font-size:13px;color:var(--muted);margin-top:8px}
+
+    /* TIMELINE */
+    .timeline{display:flex;gap:14px;overflow:auto;padding:16px 6px}
+    .card{min-width:220px;background:var(--glass);backdrop-filter:blur(6px);border-radius:12px;padding:12px;cursor:pointer}
+    .card img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+    .card h4{margin:8px 0 4px;font-size:16px}
+    .card p{margin:0;font-size:13px;color:var(--muted)}
+
+    /* SURAT */
+    .letter{margin-top:18px;background:linear-gradient(180deg,#fff 0%, #fffdfa 100%);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(10,10,10,0.04)}
+    .typewriter{font-family:'Playfair Display',serif;font-size:18px;min-height:120px}
+
+    /* MINI GAME */
+    .minigame{display:flex;gap:12px;align-items:center;margin-top:16px}
+    .heart{width:56px;height:56px;border-radius:999px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-size:22px;cursor:pointer;box-shadow:0 6px 18px rgba(255,87,119,0.2)}
+    .hearts-row{display:flex;gap:8px}
+
+    /* GALLERY */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+    .gallery img{width:100%;height:100px;object-fit:cover;border-radius:8px}
+
+    /* FORM */
+    .guest{margin-top:18px;padding:14px;background:#fff;border-radius:10px}
+    .input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #eee;font-size:14px}
+    .row{display:flex;gap:8px}
+
+    /* FOOTER */
+    footer{margin-top:24px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* MODAL */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:1000}
+    .modal.show{display:flex}
+    .modal-card{width:90%;max-width:720px;background:white;border-radius:12px;padding:18px}
+    .modal-card img{width:100%;height:360px;object-fit:cover;border-radius:8px}
+
+    /* responsive */
+    @media(max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:420px){.gallery img{height:84px}.card img{height:96px}}
+
+  </style></head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-card">
+        <div class="typing">
+          <span id="typed-target">Hai, ini bukan spam. Ini perjalanan kecil kita — mau masuk ke cerita?</span>
+        </div>
+        <div class="cta">
+          <button id="enterBtn" class="btn">Masuk ke Cerita Kita 💌</button>
+          <div class="small-info">Klik untuk memulai musik & efek. (Auto-play nggak royal sama browser)</div>
+        </div><!-- Timeline -->
+    <h3 style="margin-top:22px">Bersepeda lewat memori</h3>
+    <div class="timeline" id="timeline">
+      <!-- sample cards; ganti src sesuai asetmu -->
+      <div class="card" data-title="Pertama ketemu" data-desc="Di kafe itu, aku kebakaran panggung." data-img="assets/momen1.jpg">
+        <img src="assets/momen1.jpg" alt="momen1">
+        <h4>Pertama ketemu</h4>
+        <p>20 Feb 2021 — Kafe kecil</p>
+      </div>
+      <div class="card" data-title="Liburan bareng" data-desc="Pantai panas, gelombang dan tawa." data-img="assets/momen2.jpg">
+        <img src="assets/momen2.jpg" alt="momen2">
+        <h4>Liburan bareng</h4>
+        <p>12 Jun 2022 — Pantai</p>
+      </div>
+      <div class="card" data-title="Ngedate aneh" data-desc="Nonton film dokumenter sapi, tapi seru kok." data-img="assets/momen3.jpg">
+        <img src="assets/momen3.jpg" alt="momen3">
+        <h4>Ngedate Aneh</h4>
+        <p>03 Sep 2022 — Bioskop</p>
+      </div>
+    </div>
+
+    <!-- Surat -->
+    <div class="letter">
+      <div class="typewriter" id="letterArea">Tekan tombol "Baca Surat" untuk melihat surat spesial.</div>
+      <div style="margin-top:12px">
+        <button id="readBtn" class="btn">Baca Surat ✍️</button>
+        <button id="playHearts" class="btn" style="background:#6a6a6a;margin-left:8px">Mini-game Hati</button>
+      </div>
+
+      <div class="minigame" id="minigame" style="display:none">
+        <div>Ketuk hati sebanyak <strong id="targetCount">8</strong></div>
+        <div class="hearts-row" id="heartsRow"></div>
+        <div style="margin-left:auto"><button id="claimBtn" class="btn" disabled>Claim Surprise</button></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- right column -->
+  <div>
+    <div class="hero-card">
+      <h3 style="margin:0">Gallery</h3>
+      <div class="gallery" id="gallery">
+        <img src="assets/momen1.jpg" alt="g1" data-large="assets/momen1.jpg">
+        <img src="assets/momen2.jpg" alt="g2" data-large="assets/momen2.jpg">
+        <img src="assets/momen3.jpg" alt="g3" data-large="assets/momen3.jpg">
+        <img src="assets/momen4.jpg" alt="g4" data-large="assets/momen4.jpg">
+        <img src="assets/momen5.jpg" alt="g5" data-large="assets/momen5.jpg">
+        <img src="assets/momen6.jpg" alt="g6" data-large="assets/momen6.jpg">
+      </div>
+
+      <div style="margin-top:12px">
+        <h4>Catatan kecil</h4>
+        <p class="small-info">Ganti foto di folder <code>/assets</code>. Nama file contoh sudah ada di HTML (ganti sesuai asetmu).</p>
+      </div>
+
+      <div style="margin-top:12px">
+        <h4>Guestbook</h4>
+        <div class="guest">
+          <input id="nameInput" class="input" placeholder="Nama kamu...">
+          <div style="height:8px"></div>
+          <textarea id="msgInput" rows="3" class="input" placeholder="Tulis pesan manis..."></textarea>
+          <div style="height:8px"></div>
+          <div class="row">
+            <button id="sendGuest" class="btn">Kirim</button>
+            <button id="copyLink" class="btn" style="background:#444;margin-left:auto">Salin Link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:12px"></div>
+    <footer>Made with ❤️ — customize sesukamu. Deployed: GitHub Pages / Netlify</footer>
+  </div>
+</div>
+
+  </div>  <!-- Modal -->  <div id="modal" class="modal"><div class="modal-card"><button id="closeModal" style="float:right;border:0;background:none;font-size:18px;cursor:pointer">✖</button><img id="modalImg" src="" alt=""><div id="modalTitle" style="margin-top:8px;font-weight:600"></div><p id="modalDesc" style="color:var(--muted)"></p></div></div>  <!-- Libraries CDN -->  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>  <script src="https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.min.js"></script>  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>  <script>
+    // =========== Config - ganti sesuai aset & copy kamu ===========
+    const CONFIG = {
+      music: 'assets/bg-music.mp3', // ganti file
+      targetHearts: 8,
+      letterText: `Sayangku,\n\nSejak hari itu aku tahu kamu bakal menghiasi daftar lagu hidupku. Ini bukan cuma kata-kata — ini undangan untuk terus berjalan bareng. Maaf kalau kadang aku konyol. Aku janji bakal terus belajar jadi versi lebih baik buat kamu.\n\nPeluk virtual,\nAku`,
+      shareText: 'Buka surprise ini: ' + location.href
+    }
+
+    // =========== typed intro ===========
+    const typed = new Typed('#typed-target',{strings:['Hai, ini bukan spam. Ini perjalanan kecil kita — mau masuk ke cerita?'],typeSpeed:40,showCursor:false});
+
+    // =========== audio (play only after gesture) ===========
+    const sfx = new Howl({src:[CONFIG.music],volume:0.35,loop:true});
+
+    document.getElementById('enterBtn').addEventListener('click', ()=>{
+      // start music on user gesture
+      try{sfx.play()}catch(e){/*ignore*/}
+      gsap.from('.hero-card',{y:20,opacity:0,duration:0.7,stagger:0.08});
+      document.querySelector('#enterBtn').disabled=true;document.querySelector('#enterBtn').innerText='Selamat datang ❤️';
+    });
+
+    // =========== timeline modal ===========
+    document.getElementById('timeline').addEventListener('click', (e)=>{
+      const card = e.target.closest('.card'); if(!card) return;
+      const title = card.dataset.title || 'Momen';
+      const desc = card.dataset.desc || '';
+      const img = card.dataset.img || card.querySelector('img').src;
+      document.getElementById('modalImg').src = img;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('modal').classList.add('show');
+    });
+    document.getElementById('closeModal').addEventListener('click', ()=>document.getElementById('modal').classList.remove('show'));
+
+    // =========== read letter with typewriter ===========
+    document.getElementById('readBtn').addEventListener('click', ()=>{
+      const el = document.getElementById('letterArea');
+      el.textContent='';
+      const text = CONFIG.letterText;
+      let i=0;
+      const typer = setInterval(()=>{
+        el.textContent += text[i]==='\n' ? '\n' : text[i];
+        i++; if(i>=text.length) clearInterval(typer);
+      },28);
+    });
+
+    // =========== mini-game hearts ===========
+    const minigame = document.getElementById('minigame');
+    const heartsRow = document.getElementById('heartsRow');
+    const targetCountEl = document.getElementById('targetCount');
+    const claimBtn = document.getElementById('claimBtn');
+    const playHeartsBtn = document.getElementById('playHearts');
+    let collected = 0;
+    targetCountEl.textContent = CONFIG.targetHearts;
+
+    playHeartsBtn.addEventListener('click', ()=>{
+      minigame.style.display='flex';
+      heartsRow.innerHTML=''; collected=0; claimBtn.disabled=true;
+      for(let i=0;i<CONFIG.targetHearts;i++){
+        const h = document.createElement('div'); h.className='heart'; h.innerHTML='❤';
+        h.addEventListener('click', ()=>{
+          if(h.classList.contains('collected')) return;
+          h.classList.add('collected');
+          collected++;
+          gsap.to(h,{scale:1.15,duration:0.12,y:-6,rotation: -6, ease:'power1.out',yoyo:true,repeat:1});
+          if(collected>=CONFIG.targetHearts){
+            claimBtn.disabled=false;
+            // confetti party
+            confetti({particleCount:80,spread:70,origin:{y:0.3}});
+          }
+        });
+        heartsRow.appendChild(h);
+      }
+      // hint animation
+      gsap.from('.heart',{opacity:0,y:10,duration:0.6,stagger:0.06});
+    });
+
+    claimBtn.addEventListener('click', ()=>{
+      // reveal surprise - could be video or secret message
+      alert('Congrats! Surprise terbuka — cek galeri atau ganti alert ini dengan modal video.');
+    });
+
+    // =========== gallery lightbox simple ===========
+    document.getElementById('gallery').addEventListener('click',(e)=>{
+      const img = e.target.closest('img'); if(!img) return;
+      const src = img.dataset.large || img.src;
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modalTitle').textContent = 'Foto';
+      document.getElementById('modalDesc').textContent = img.alt || '';
+      document.getElementById('modal').classList.add('show');
+    });
+
+    // =========== guestbook (simple localStorage) ===========
+    document.getElementById('sendGuest').addEventListener('click', ()=>{
+      const name = document.getElementById('nameInput').value.trim()||'Anon';
+      const msg = document.getElementById('msgInput').value.trim();
+      if(!msg){alert('Isi pesannya dulu dong 😅');return}
+      const entry = {name, msg, time: new Date().toISOString()};
+      const arr = JSON.parse(localStorage.getItem('guestbook')||'[]'); arr.push(entry); localStorage.setItem('guestbook', JSON.stringify(arr));
+      alert('Terkirim! Pesan tersimpan di device ini.');
+      document.getElementById('nameInput').value='';document.getElementById('msgInput').value='';
+    });
+
+    // =========== copy link + QR ==================
+    document.getElementById('copyLink').addEventListener('click', async ()=>{
+      try{await navigator.clipboard.writeText(CONFIG.shareText); alert('Link copied! Coba paste ke chat doi 😎');}
+      catch(e){alert('Gagal salin; coba manual: ' + CONFIG.shareText)}
+    });
+
+    // =========== small finishing touches ===========
+    // animate timeline cards
+    gsap.from('.card',{opacity:0,y:8,duration:0.7,stagger:0.12});
+
+    // Keyboard Easter egg (ketik: love)
+    let kBuffer=''; window.addEventListener('keydown', e=>{kBuffer += e.key; if(kBuffer.endsWith('love')){confetti({particleCount:120,spread:100}); kBuffer='';}});
+
+    // Onload: check that assets exist - if not, console hint
+    window.addEventListener('load', ()=>{
+      console.log('Template loaded. Ganti file di folder /assets dan edit CONFIG di atas. Deploy ke GitHub Pages atau Netlify untuk dapatkan link.');
+    });
+
+  </script></body>
+</html>
